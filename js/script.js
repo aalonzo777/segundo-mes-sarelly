@@ -33,11 +33,12 @@ const LETTER = [
  "Sé que el próximo mes no lo vamos a poder pasar juntos físicamente, y me da nostalgia pensar en eso, pero quiero que tengas clarísimo que, aunque estemos lejos por unos días, siempre te voy a llevar conmigo y te tendré en mi corazón, estés donde estés.",
  "Gracias por dejarme ser parte de tu vida y por regalarme tanta felicidad. Vamos por muchísimos meses más de amor, de momentos bonitos y de seguir construyendo esto juntos.",
  "Feliz segundo mes, mi polola hermosa. Te amo con todo mi ser.",
+ "P.D.: Te dejo esta carta para que la leas cada vez que me extrañes el próximo mes y recuerdes lo mucho que te amo",
  "Con MUCHISISISISISISISISISIMO amor,",
- "Tu pololo/novio"
+ "Tu pololo y novio"
 ];
 /* Descripciones opcionales de las fotos: CAPT = {1:'Nuestro día en la playa', 2:'...'} */
-const CAPT = {1:'Arreglandote para ir a trabajar',2:'Cuando dormimos juntos',3:'Cuando te regalé las flores',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene fin',6:'Nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz que me hace verte aún feliz',10:'Playita con el amor de mi vida'};
+const CAPT = {1:'Viendo al amor de mi vida arreglandose para ir a trabajar',2:'Durmiendo juntoss',3:'Las primeras flores que te regalé',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene limites',6:'Una de nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz que me hace verte aún feliz',10:'Playita con el amor de mi vida'};
 
 /* ====== EFECTOS ====== */
 function burst(x, y, chars = ['💙', '✨', '🤍'], n = 14) {
@@ -90,7 +91,7 @@ function go(id) {
 
 /* ====== CANDADO ====== */
 const pw = $('#pw'), msg = $('#lockmsg'), pad = $('#padlock');
-const WRONG = ['Mmm, esa no es… inténtalo otra vez, amor 💙', 'Casi, casi… piensa en nosotros 🤍', 'Esa fecha no abre el candado, pero tú puedes 💫'];
+const WRONG = ['Mmm, esa no es… inténtalo otra vez, amor 💙', 'Casi, casi… piensa en nosotros 🤍', 'Esa fecha no abre el candado, pero tú puedes 💫', 'Empieza por el día y luego el mes, mi amor 💕'];
 pw.addEventListener('input', () => {
   const d = pw.value.replace(/\D/g, '').slice(0, 4);
   pw.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
@@ -98,7 +99,7 @@ pw.addEventListener('input', () => {
 $('#lockform').addEventListener('submit', async e => {
   e.preventDefault();
   if (pad.classList.contains('open')) return;
-  if (pw.value.replace(/\D/g, '') === '1611') {
+  if (pw.value.replace(/\D/g, '') === '1610') {
     pw.blur(); pad.classList.add('open'); msg.textContent = 'Se abrió… 💙';
     const r = pad.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '✨', '🤍', '⭐'], 32);
