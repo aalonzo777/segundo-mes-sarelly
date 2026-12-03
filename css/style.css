@@ -124,3 +124,319 @@ p{margin:.6em 0}
 @media(min-width:700px){.polas{grid-template-columns:repeat(3,1fr)}.wrap{max-width:560px}.script{font-size:3.1rem}}
 @media(max-height:700px){#padlock{width:96px;height:120px}.script{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+
+/* =========================================
+   NUEVA IDENTIDAD VISUAL: AZUL + BORGONA
+   Segundo mes de Sarelly
+========================================= */
+
+:root {
+  --ink: #493244;
+  --deep: #783b58;
+  --sky: #d69ab2;
+  --silver: #d9b8c6;
+  --wine: #6f304b;
+  --rose: #c87991;
+  --blue: #78a9cf;
+}
+
+body {
+  color: var(--ink);
+  background: linear-gradient(
+    145deg,
+    #d9eafa 0%,
+    #f8edf1 34%,
+    #e9cbd8 66%,
+    #a9c9e4 100%
+  );
+  background-size: 240% 240%;
+}
+
+body::before {
+  opacity: .25;
+  background-image:
+    radial-gradient(rgba(255,255,255,.9) 1px, transparent 1.3px),
+    radial-gradient(rgba(125,55,85,.12) 1px, transparent 1.3px);
+}
+
+.cloud {
+  opacity: .28;
+  filter: blur(10px);
+}
+
+.script {
+  color: #783b58;
+  text-shadow: 0 2px 14px rgba(255,255,255,.8);
+}
+
+.btn {
+  background: linear-gradient(
+    115deg,
+    #8fbce0 0%,
+    #a8759a 52%,
+    #783b58 100%
+  );
+  box-shadow:
+    0 9px 24px rgba(111,48,75,.24),
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,.78);
+  color: #783b58;
+  box-shadow: 0 4px 14px rgba(111,48,75,.13);
+}
+
+.round {
+  color: #783b58;
+  box-shadow: 0 4px 14px rgba(111,48,75,.16);
+}
+
+#padlock {
+  filter: drop-shadow(0 10px 18px rgba(111,48,75,.22));
+}
+
+#pw {
+  color: #493244;
+  border-color: #d9b8c6;
+}
+
+#pw:focus {
+  border-color: #c87991;
+  box-shadow: 0 0 0 4px rgba(200,121,145,.2);
+}
+
+#count {
+  color: #783b58;
+}
+
+.bar i {
+  background: linear-gradient(
+    90deg,
+    #91bde0,
+    #c87991,
+    #783b58
+  );
+}
+
+/* Cartas con diferentes tonalidades */
+
+.c1 {
+  background: linear-gradient(145deg,#91c4e8,#f4dce6);
+}
+
+.c2 {
+  background: linear-gradient(145deg,#fff8fb,#e7c4d3);
+}
+
+.c3 {
+  background:
+    repeating-linear-gradient(
+      transparent 0 35px,
+      #ead4df 35px 36px
+    ),
+    #fffafb;
+  color: #61384d;
+}
+
+.c4 {
+  background: linear-gradient(145deg,#f9e9ee,#b8d4e9);
+}
+
+.c5 {
+  background: linear-gradient(145deg,#44283f,#8c4969);
+  color: #fff0f5;
+}
+
+.c6 {
+  background: linear-gradient(
+    135deg,
+    #d8e8f5,
+    #fff1f5 50%,
+    #d8b2c5
+  );
+}
+
+.c7 {
+  background: linear-gradient(
+    145deg,
+    #b8d6eb,
+    #f7e4e8 65%,
+    #f5d9c8
+  );
+}
+
+.c8 {
+  background: linear-gradient(145deg,#f3dce6,#8eabc9);
+}
+
+.c9 {
+  background: linear-gradient(145deg,#f8e8ef,#8dbbdb);
+}
+
+.c10 {
+  background: linear-gradient(145deg,#2e263e,#78435e);
+  color: #fff2f7;
+}
+
+.c5 .seal small,
+.c10 .seal small {
+  color: #ffe6ef;
+}
+
+/* Intermedios */
+
+.inter {
+  background: linear-gradient(
+    145deg,
+    rgba(246,225,234,.98),
+    rgba(186,213,234,.98)
+  );
+}
+
+.inter p {
+  color: #71364f;
+}
+
+/* Galería */
+
+.pola {
+  box-shadow: 0 9px 25px rgba(89,48,69,.2);
+}
+
+/* Carta final */
+
+.paper {
+  background:
+    repeating-linear-gradient(
+      transparent 0 35px,
+      #ecdce4 35px 36px
+    ),
+    #fffafb;
+  border-top-color: #c87991;
+  color: #493244;
+  box-shadow: 0 18px 42px rgba(89,48,69,.2);
+}
+
+.paper::before {
+  border-color: #dfbdcb;
+}
+
+.paper .sign {
+  color: #8b4967;
+}
+
+/* Reproductor */
+
+.fab {
+  background: linear-gradient(
+    135deg,
+    #91bde0,
+    #b87998 55%,
+    #783b58
+  );
+  box-shadow: 0 6px 18px rgba(111,48,75,.3);
+}
+
+.music {
+  background: rgba(255,249,251,.96);
+  box-shadow: 0 12px 30px rgba(89,48,69,.22);
+}
+
+.music a {
+  color: #783b58;
+}
+
+/* Textos decorativos */
+
+.eyebrow,
+.chapter-tag {
+  color: #8a4b67;
+  font-family: var(--serif);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 auto 12px;
+}
+
+.chapter-tag {
+  margin: 0 auto 8px;
+}
+
+.intro-copy {
+  max-width: 390px;
+  margin: 0 auto 10px;
+}
+
+.hand-note {
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  color: #8a4b67;
+}
+
+.final-copy {
+  max-width: 490px;
+  margin: 18px auto;
+  font-size: 1.3rem;
+}
+
+.final-sign {
+  font-family: var(--hand);
+  font-size: 1.55rem;
+  color: #f8dce7;
+}
+
+/* Pantalla final: oscura e íntima */
+
+#final {
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(190,112,146,.45),
+      transparent 58%
+    ),
+    linear-gradient(
+      145deg,
+      #243b59,
+      #56344e 58%,
+      #2b253b
+    );
+}
+
+#final .eyebrow {
+  color: #f4cbd9;
+}
+
+#final .script {
+  color: #fff0f5;
+  text-shadow: 0 3px 18px rgba(20,10,25,.3);
+}
+
+#final p {
+  color: #fff2f6;
+}
+
+#final .star {
+  color: #ffe5ee;
+  text-shadow: 0 0 10px #f4b8cf;
+}
+
+/* Adaptación para celulares */
+
+@media(max-width:420px) {
+  .eyebrow,
+  .chapter-tag {
+    font-size: .68rem;
+    letter-spacing: .13em;
+  }
+
+  .final-copy {
+    font-size: 1.18rem;
+  }
+}
