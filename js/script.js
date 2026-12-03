@@ -184,6 +184,7 @@ async function typeInto(el, text) {
 function mk(i) {
   const c = CARDS[i], el = document.createElement('article');
   el.className = `card c${i + 1} closed`;
+  el.innerHTML = '<p class="txt"></p>';
   const tx = el.querySelector('.txt');
   tx.setAttribute('aria-label', c.t);
   if (i === 2 && !RM) { el.insertAdjacentHTML('afterbegin', '<div class="env">✉️</div>'); } else tx.textContent = c.t;
