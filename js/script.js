@@ -37,7 +37,7 @@ const LETTER = [
  "Tu pololo/novio"
 ];
 /* Descripciones opcionales de las fotos: CAPT = {1:'Nuestro día en la playa', 2:'...'} */
-const CAPT = {};
+const CAPT = {1:'Arreglandote para ir a trabajar',2:'Cuando dormimos juntos',3:'Cuando te regalé las flores',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene fin',6:'Nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz que me hace verte aún feliz',10:'Playita con el amor de mi vida'};
 
 /* ====== EFECTOS ====== */
 function burst(x, y, chars = ['💙', '✨', '🤍'], n = 14) {
