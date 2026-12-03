@@ -9,14 +9,14 @@ const fx = $('#fx');
 /* ====== TEXTOS (no modificar) ====== */
 const CARDS = [
  { t: "Hay momentos en que me quedo pensando en ti de la nada, en tu voz, en tu risa, en cómo me miras. No sé explicarlo bien, solo sé que contigo todo tiene más sentido.", m: 'drift', e: ['☁️', '✨', '☁️'], n: 7 },
- { t: "A veces me descubro sonriendo solo y siempre es por ti. Sin querer te metiste aquí dentro y ya no sé cómo sacarte, ni quiero.", m: 'rise', e: ['💙', '🤍', '💕'], n: 9 },
+ { t: "A veces me descubro sonriendo solo y siempre es por ti. Sin querer te metiste dentro de mi cabeza y ya no sé cómo sacarte, ni quiero.", m: 'rise', e: ['💙', '🤍', '💕'], n: 9 },
  { t: "No me salen las palabras exactas para decirte lo que siento, pero si pudieras escuchar lo que tengo aquí dentro, entenderías todo.", m: 'twinkle', e: ['✨'], n: 4 },
- { t: "Desde que llegaste, los días se sienten distintos. Sé que es amor y sé que quiero seguir contigo, hoy y siempre.", m: 'fall', e: ['🌸', '🌷'], n: 7 },
- { t: "Me gustas en las buenas, pero también en las conversaciones incomodas, en los silencios donde no hace falta decir nada.", m: 'twinkle', e: ['⭐', '✨', '🌙'], n: 12 },
+ { t: "odio la distancia, pero aunque no estes en el despertar, se que te puedo encontrar en cada canción, en cada amanecer, en cada sueño", m: 'fall', e: ['💤', '🌙'], n: 7 },
+ { t: "Me gustas en las buenas, pero también en las malas, en los silencios donde no hace falta decir nada y en los momentos en que me haces reír.", m: 'twinkle', e: ['⭐', '✨', '🌙'], n: 12 },
  { t: "Ojalá pudieras ver lo que veo yo cuando te miro. Algo en ti me tranquiliza y me desordena al mismo tiempo, no sé cómo explicarlo.", m: 'twinkle', e: ['✨', '💎', '🤍'], n: 9 },
- { t: "No sé en qué momento pasaste de ser alguien especial a ser lo primero en lo que pienso al despertar. Solo sé que me alegra que haya pasado.", m: 'drift', e: ['☁️', '☁️', '✨'], n: 6 },
+ { t: "No sé en qué momento pasaste de ser alguien tan especial a ser lo primero en lo que pienso al despertar. Solo sé que me alegra que haya pasado.", m: 'drift', e: ['☁️', '☁️', '✨'], n: 6 },
  { t: "Hay canciones que ahora suenan diferente porque me recuerdan a ti. Ya no puedo escucharlas sin pensarte.", m: 'rise', e: ['🎵', '🎶', '✨'], n: 9 },
- { t: "Me gusta cómo me siento cuando estoy contigo. Ligero, tranquilo. Contigo todo es más fácil.", m: 'drift', e: ['🫧', '🐚'], n: 5 },
+ { t: "Hay veces que te extraño tanto que tengo que cerrar los ojos para tenerte, no es suficiente. No quiero tener que soñarte, quiero verte, te necesito aquí, conmigo", m: 'drift', e: ['🫧', '🐚'], n: 5 },
  { t: "Dos meses pueden parecer poco, pero contigo cada día ha valido más que mucho tiempo con cualquier otra persona.", m: 'twinkle', e: ['⭐', '💙', '🎉', '✨'], n: 14 }
 ];
 const INTER = {
