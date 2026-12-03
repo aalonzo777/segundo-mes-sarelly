@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfe8fa">
+<title>Para Sarelly 💙</title>
+<link rel="icon" href="assets/iconos/corazon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cloud" style="top:12%;animation-duration:70s"></div>
+<div class="cloud" style="top:48%;animation-duration:95s;animation-delay:-40s"></div>
+<div class="cloud" style="top:78%;animation-duration:80s;animation-delay:-15s"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<main id="app">
+  <!-- CANDADO -->
+  <section class="screen active" id="lock">
+    <div class="wrap">
+      <svg id="padlock" viewBox="0 0 120 150" width="132" height="165" role="img" aria-label="Candado con el número 2">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f9fc"/><stop offset=".5" stop-color="#b8c7d7"/><stop offset="1" stop-color="#8ea3b9"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6d4f3"/><stop offset="1" stop-color="#5f9ccc"/></linearGradient>
+        </defs>
+        <g id="shackle"><path d="M30 70V45a30 30 0 0 1 60 0v25" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"/></g>
+        <rect x="14" y="66" width="92" height="76" rx="18" fill="url(#g2)" stroke="#fff" stroke-width="2.5"/>
+        <rect x="20" y="72" width="80" height="64" rx="13" fill="none" stroke="#e6f2fb" stroke-opacity=".7" stroke-dasharray="2 4"/>
+        <text x="60" y="121" text-anchor="middle" font-family="Great Vibes,cursive" font-size="58" fill="#fff">2</text>
+      </svg>
+      <h1 class="script">Un pequeño secreto...</h1>
+      <p>Para entrar, tendrás que recordar una fecha muy especial para nosotros.</p>
+      <form id="lockform" autocomplete="off">
+        <input id="pw" type="text" inputmode="numeric" maxlength="5" placeholder="__/__" aria-label="Fecha secreta" autocomplete="off" autocapitalize="off">
+        <button class="btn" type="submit">Desbloquear</button>
+      </form>
+      <p id="lockmsg" class="msg" aria-live="polite"></p>
+      <p class="hint">Pista: son solamente números y una barrita separándolos.</p>
+    </div>
+  </section>
+
+  <!-- BIENVENIDA -->
+  <section class="screen" id="welcome">
+    <div class="wrap">
+      <div class="big">💙</div>
+      <h1 class="script">Para mi amor, mi Sarelly, el amor de mi vida</h1>
+      <p>Tengo 10 cositas que quiero decirte. Cada una guarda un pedacito de lo que siento por ti.</p>
+      <button class="btn" id="start">Comenzar nuestra historia</button>
+    </div>
+  </section>
+
+  <!-- CARTAS -->
+  <section class="screen" id="cards">
+    <div class="hud"><span id="count">01/10</span><div class="bar"><i id="bar"></i></div></div>
+    <div id="deck" aria-live="polite"></div>
+    <div class="nav">
+      <button class="round" id="prev" aria-label="Carta anterior">‹</button>
+      <button class="btn" id="next">Siguiente ›</button>
+    </div>
+    <div id="inter" class="inter"><p id="intertxt"></p></div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="screen" id="gallery">
+    <div class="wrap">
+      <h2 class="script">Nuestros recuerdos</h2>
+      <div id="polas" class="polas"></div>
+      <p id="nophotos" class="hint" hidden>Aquí aparecerán nuestras fotos 📸 (agrégalas en assets/fotos/)</p>
+      <div class="row">
+        <button class="btn ghost" id="reread">↩ Releer las cartas</button>
+        <button class="btn" id="toletter">Leer mi carta 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA FINAL -->
+  <section class="screen" id="letter">
+    <div class="wrap">
+      <article class="paper" id="paper" aria-live="polite"></article>
+      <div class="row">
+        <button class="btn ghost" id="skip">Mostrar todo</button>
+        <button class="btn" id="toask" hidden>Continuar 💙</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section class="screen" id="ask">
+    <div class="wrap">
+      <div class="big">✨</div>
+      <h2 class="script">¿Me dejarías seguir escribiendo nuestra historia por muchos meses más?</h2>
+      <div class="col">
+        <button class="btn yes">Siiii, mi amor</button>
+        <button class="btn yes">Obviamente que sí</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="final">
+    <div id="stars" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 class="script fi" style="--d:.4">Y esto recién comienza...</h1>
+      <h2 class="script fi" style="--d:2">Felices 2 meses, mi amor 💙</h2>
+      <p class="fi" style="--d:3.6">Gracias por estos 60 días tan bonitos. Por muchos más juntos, mi Sarelly.</p>
+      <div class="big pulse fi" style="--d:5">💙</div>
+    </div>
+  </section>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lb" class="lb" hidden>
+  <button class="round" id="lbclose" aria-label="Cerrar">✕</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+  <div class="row"><button class="round" id="lbprev" aria-label="Anterior">‹</button><button class="round" id="lbnext" aria-label="Siguiente">›</button></div>
+</div>
+
+<!-- MÚSICA -->
+<button id="fab" class="fab" aria-label="Mostrar u ocultar la música" aria-expanded="false">♪</button>
+<div id="music" class="music">
+  <p>Cargando nuestra playlist… <a href="https://open.spotify.com/playlist/0xQvAduhoblNNWsOF5S1D5" target="_blank" rel="noopener">Ábrela en Spotify</a></p>
+  <div id="embed"></div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
