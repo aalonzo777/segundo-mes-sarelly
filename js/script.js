@@ -24,50 +24,50 @@ const CARDS = [
   {
     t: "Hay algo que me pasa cuando te tengo cerquita, quiero abrazarte un ratito más, llenarte la carita de besos y quedarme contigo para siempre, no quiero estar en ningún otro lugar. Contigo me siento como un niño feliz.",
     m: 'twinkle',
-    e: ['💋', '💙', '🫂'],
-    n: 4
+    e: [ '💞', '🫂','😘'],
+    n: 9
   },
   {
     t: "Y sí, odio cuando toca despedirnos. Siempre me quedo con ganas de otro abrazo, otro beso y cinco minutitos más contigo. Si por mí fuera, alargaría cada momento a tu lado.",
     m: 'fall',
-    e: ['🌹', '❤️'],
+    e: ['🩵', '💧','💙'],
     n: 7
   },
   {
     t: "No quiero solamente tus días bonitos. También quiero acompañarte cuando estés cansada, escucharte cuando algo te preocupe y hacerte reír cuando el día no salga como esperabas. Quiero estar para ti de verdad, para toda la vida.",
     m: 'twinkle',
-    e: ['⭐', '❤️', '🥰'],
+    e: ['⭐', '❤️', '✨'],
     n: 12
   },
   {
     t: "Ojalá pudieras verte con mis ojos aunque fuera por un segundo. Entenderías por qué me encantas tanto, por qué me quedo mirándote y por qué a veces no me salen las palabras cuando estás frente a mí.",
     m: 'twinkle',
     e: ['✨', '🙈', '🤍'],
-    n: 9
+    n: 12
   },
   {
     t: "Me encanta recordar nuestro días, en tus ensayos, en el parque, en la playa, cuando compartimos con mi familia o con la tu familia y todas esas pequeñas aventuras que ya son parte de nosotros. No son solamente recuerdos, son momentos que quiero guardar para siempre.",
     m: 'drift',
     e: ['💙', '❤️‍🔥', '💞'],
-    n: 6
+    n: 12
   },
   {
     t: "Ahora hay canciones que tienen tu nombre aunque no lo digan. Suenan y pienso en ti, en nosotros, en tus abrazos y en lo bonito que sería tenerte al lado para escucharlas juntitos.",
     m: 'rise',
     e: ['🎵', '🎶', '❤️'],
-    n: 9
+    n: 12
   },
   {
     t: "Sé que a veces la distancia se va a meter en medio y que voy a extrañarte muchísimo. Pero ni un kilómetro cambia lo que siento. Voy a seguir eligiéndote incluso en los días en que lo único que quiera sea abrazarte.",
     m: 'drift',
-    e: ['💝', '💌', '💙'],
-    n: 5
+    e: ['💝', '🤍', '🩵'],
+    n: 12
   },
   {
     t: "Estos dos meses son apenas el comienzo. Quiero más citas, más fotos, más viajes, más besos inesperados, más noches hablando y más momentos en los que nos miremos y sepamos lo felices que somos juntos.",
     m: 'twinkle',
     e: ['⭐', '❤️', '🎉', '✨'],
-    n: 14
+    n: 18
   }
 ];
 
