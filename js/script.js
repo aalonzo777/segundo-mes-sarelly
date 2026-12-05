@@ -415,37 +415,37 @@ function buildWrapped() {
   const data = [
 
     {
-      kicker: 'YOUR 2026 LOVE WRAPPED',
+      kicker: 'NUESTRO 2026 LOVE WRAPPED',
       title: 'SARELLY + ABRAHAM',
-      subtitle: 'Una historia, dos personas y muchísimos recuerdos.',
-      copy: 'Desliza y vuelve a vivir cómo empezó todo. ❤️',
+      subtitle: 'Una historia, dos personas y muchísimo amor.',
+      copy: 'Desliza y vuelve a vivir cómo empezó todo. ❤',
       bg: 'linear-gradient(145deg,#ef4387,#7d286b 58%,#29214f)'
     },
 
     {
       kicker: 'TRACK 01 · EL COMIENZO',
-      title: 'Todo comenzó en la Plaza de Armas...',
+      title: 'Todo comenzó el primer día que nos vimos en persona.',
       subtitle: '19 DE JULIO DE 2026',
-      copy: 'Nos conocimos en persona, hablamos un ratito y después fuimos a comer pizza. Tú la compraste, seguimos conversando y yo no sabía que estaba viviendo el mejor día de mi vida.',
+      copy: 'Nos conocimos en persona, hablamos de tus cosas, de las mias, después fuimos a comer pizza al parque ecuador. Tú la compraste, seguimos conversando, obviamente yo todo nervioso, yo no sabía que estaba viviendo el mejor día de mi vida...',
       note: 'Y desde ese día, mi historia favorita empezó a ser la nuestra.',
       bg: 'linear-gradient(145deg,#292052,#51418b 58%,#e34d91)'
     },
 
     {
       kicker: 'TRACK 02 · EL DÍA QUE CAMBIÓ TODO',
-      title: '16.10.2026',
-      subtitle: 'De alguien especial a mi polola.',
-      copy: 'El día en que te pregunté si querías estar conmigo. Desde entonces tengo una razón más para sonreír y alguien a quien seguir eligiendo.',
-      stat: 'TÚ + YO = NOSOTROS',
+      title: '16 de octubre de 2026',
+      subtitle: 'De desconocidos a mi persona favorita.',
+      copy: 'El día en que te pregunté si querías estar conmigo oficialmente. Desde entonces tengo una razón más para sonreír y alguien a quien seguir eligiendo.',
+      stat: 'TÚ + YO = NOSOTROS × TODA LA VIDA',
       bg: 'linear-gradient(145deg,#f6a13c,#ec5d66 55%,#9e315f)'
     },
 
     {
       kicker: 'TRACK 03 · NUESTROS NÚMEROS',
       title: 'Pequeños números, sentimientos gigantes.',
-      stat: '2 MESES',
+      stat: '2 MESES - 150 DÍAS - 3600 HORAS - 216000 MINUTOS - 12960000 SEGUNDOS',
       subtitle: 'De pololeo oficial y contando...',
-      copy: 'Desde aquel primer encuentro del 19 de julio hasta hoy, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
+      copy: 'Desde aquel primer encuentro hasta hoy 16 de noviembre, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
       note: 'No necesito estadísticas para saber que eres mi persona favorita.',
       bg: 'linear-gradient(145deg,#147e9d,#28558e 55%,#28204d)'
     },
@@ -504,15 +504,15 @@ function buildWrapped() {
 
   data.push({
 
-    kicker: 'YOUR LOVE WRAPPED · RESULTADO FINAL',
+    kicker: 'NUESTRO LOVE WRAPPED · RESULTADO FINAL',
 
     title: 'Mi mejor descubrimiento de 2026 fuiste tú.',
 
-    subtitle: 'SARELLY ❤️',
+    subtitle: 'SARELLY ♡ EL AMOR DE MI VIDA',
 
     copy: 'Si pudiera volver al 19 de julio, volvería a encontrarte. Volvería a compartir esa pizza, esa conversación y ese primer día contigo.',
 
-    stat: 'TE VOLVERÍA A ELEGIR. SIEMPRE.',
+    stat: 'TE VOLVERÍA A ELEGIR. HOY Y SIEMPRE.',
 
     note: 'Y esto recién comienza, mi amor. Gracias por estos dos meses tan bonitos.',
 
