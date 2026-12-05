@@ -38,7 +38,7 @@
         <button class="btn" type="submit">Desbloquear</button>
       </form>
       <p id="lockmsg" class="msg" aria-live="polite"></p>
-      <p class="hint">Pista: son solamente números y una barrita separándolos.</p>
+      <p class="hint">Pista: El dia y mes donde comenzó nuestra historia. ❤️ </p>
     </div>
   </section>
 
@@ -76,18 +76,20 @@
       <p id="nophotos" class="hint" hidden>Aquí aparecerán nuestras fotos 📸 (agrégalas en assets/fotos/)</p>
       <div class="row">
         <button class="btn ghost" id="reread">Volver a sentirlo 💗</button>
-        <button class="btn" id="toletter">Hay algo que quiero decirte ❤️</button>
+        <button class="btn" id="toletter">Hay algo que quiero preguntarte ❤️</button>
       </div>
     </div>
   </section>
 
-  <!-- CARTA FINAL -->
+<!-- CARTA SECRETA -->
   <section class="screen" id="letter">
     <div class="wrap">
+      <p class="eyebrow">UN ÚLTIMO SECRETITO PARA TI ❤️</p>
+
       <article class="paper" id="paper" aria-live="polite"></article>
+
       <div class="row">
         <button class="btn ghost" id="skip">Mostrar todo</button>
-        <button class="btn" id="toask" hidden>Continuar 💙</button>
       </div>
     </div>
   </section>
@@ -115,13 +117,30 @@
       <h1 class="script fi" style="--d:.4">Y si volviera a empezar...</h1>
       <h2 class="script fi" style="--d:2">Te volvería a elegir a ti, mi Sarelly ❤️</h2>
       <p class="fi" style="--d:3.6">
-        Felices 2 meses, mi vida. Gracias por cada beso,
+        Felices 2 meses, mi amorr. Gracias por cada beso,
         cada abrazo, cada risa y cada momento en el que
         me haces sentir que estoy exactamente donde quiero estar.
         Me encantas demasiado, mi amor.
       </p>
       <p class="fi" style="--d:4.5">Y todavía me quedan muchísimos besos por darte😝💞</p>
-      <div class="big pulse fi" style="--d:5">❤️‍🔥</div>
+      <p class="secret-hint fi" style="--d:5">
+        P.D. Todavía hay algo que no te he contado...
+        creo que está escondido cerquita de este corazón. 💌
+      </p>
+
+      <button
+        type="button"
+        id="secretHeart"
+        class="big secret-heart fi"
+        style="--d:5"
+        aria-label="Descubrir mi secreto"
+      >
+        ❤️‍🔥
+      </button>
+
+      <p id="secretHint" class="secret-hint">
+        Dale al corazón para verlo, mi amor.
+      </p>
     </div>
   </section>
 </main>
@@ -134,12 +153,6 @@
   <div class="row"><button class="round" id="lbprev" aria-label="Anterior">‹</button><button class="round" id="lbnext" aria-label="Siguiente">›</button></div>
 </div>
 
-<!-- MÚSICA -->
-<button id="fab" class="fab" aria-label="Mostrar u ocultar la música" aria-expanded="false">♪</button>
-<div id="music" class="music">
-  <p>Cargando nuestra playlist… <a href="https://open.spotify.com/playlist/0xQvAduhoblNNWsOF5S1D5" target="_blank" rel="noopener">Ábrela en Spotify</a></p>
-  <div id="embed"></div>
-</div>
 
 <script src="js/script.js"></script>
 </body>

@@ -129,7 +129,7 @@ function ambient(chars, ms = 1000) {
   }, ms);
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('input,iframe,#lb,#music')) return;
+  if (e.target.closest('input,iframe,#lb,#music,#secretHeart')) return;
   burst(e.clientX, e.clientY, ['✨', '💙', '❤️‍🔥'], 4);
 });
 
@@ -155,7 +155,8 @@ pw.addEventListener('input', () => {
 $('#lockform').addEventListener('submit', async e => {
   e.preventDefault();
   if (pad.classList.contains('open')) return;
-  if (pw.value.replace(/\D/g, '') === '1610') {
+  const fecha = pw.value.replace(/\D/g, '');
+  if (fecha === '1907' || fecha === '1610') {
     pw.blur(); pad.classList.add('open'); msg.textContent = 'Se abrió… 💙';
     const r = pad.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '❤️‍🔥', '💞', '⭐'], 32);
@@ -307,7 +308,7 @@ async function buildGallery() {
 }
 hooks.gallery = async () => { if (!built) { built = true; await buildGallery(); } ambient(['💙', '❤️', '🌹', '✨'], 2200); };
 $('#reread').onclick = () => go('cards');
-$('#toletter').onclick = () => go('letter');
+$('#toletter').onclick = () => go('ask');
 const lb = $('#lb');
 function setLB(k) { lbi = (k + photos.length) % photos.length; const p = photos[lbi]; $('#lbimg').src = p.src; $('#lbimg').alt = p.cap || `Recuerdo ${p.n}`; $('#lbcap').textContent = p.cap; }
 function openLB(k) { setLB(k); lb.hidden = false; }
@@ -343,10 +344,10 @@ hooks.letter = async () => {
     }
     scr.scrollTop = scr.scrollHeight;
   }
-  $('#skip').hidden = true; $('#toask').hidden = false;
+  $('#skip').hidden = true;
   scr.scrollTop = scr.scrollHeight;
 };
-$('#toask').onclick = () => go('ask');
+
 
 /* ====== PREGUNTA Y FINAL ====== */
 hooks.ask = () => ambient(['💙', '❤️', '🌹', '✨'], 900);
@@ -368,6 +369,68 @@ hooks.final = () => {
   }
   ambient(['💙', '❤️', '🌹', '✨'], 700);
 };
+
+/* ====== EASTER EGG: CORAZÓN SECRETO ====== */
+
+const secretHeart = $('#secretHeart');
+const secretHint = $('#secretHint');
+
+let heartClicks = 0;
+let secretUnlocked = false;
+
+const heartMessages = [
+  'Ese corazoncito parece esconder algo, mi amor... ❤️',
+  'Mmm... creo que todavía no has descubierto mi secreto. 💌',
+  'No te rindas, mi Sarelly. Hay algo esperándote. 🥺',
+  'Una última cosita, mi vida... ❤️‍🔥'
+];
+
+secretHeart.addEventListener('click', async () => {
+  if (secretUnlocked) return;
+
+  heartClicks++;
+
+  // Animación al tocar el corazón
+  secretHeart.classList.remove('heart-tap');
+  void secretHeart.offsetWidth;
+  secretHeart.classList.add('heart-tap');
+  
+  setTimeout(() => {
+  secretHeart.classList.remove('heart-tap');
+}, 520);
+
+  const r = secretHeart.getBoundingClientRect();
+
+  // Partículas alrededor del corazón
+  burst(
+    r.left + r.width / 2,
+    r.top + r.height / 2,
+    ['❤️', '💗', '💋', '✨', '💞'],
+    18
+  );
+
+  // Pistas progresivas
+  if (heartClicks < 5) {
+    secretHint.textContent = heartMessages[heartClicks - 1];
+    return;
+  }
+
+  // Quinto clic: desbloquear la carta
+  secretUnlocked = true;
+
+  secretHint.textContent = 'Encontraste mi pequeño secreto, mi amor... ❤️';
+
+  burst(
+    innerWidth / 2,
+    innerHeight / 2,
+    ['❤️', '💗', '🌹', '💋', '✨', '💞'],
+    45
+  );
+
+  await sleep(1000);
+
+  go('letter');
+});
 
 /* ====== MÚSICA ====== */
 const fab = $('#fab'), panel = $('#music');
