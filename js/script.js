@@ -46,7 +46,7 @@ const CARDS = [
     n: 12
   },
   {
-    t: "Me encanta recordar nuestro días, en tus ensayos, en el parque, en la playa, cuando compartimos con mi familia o con la tu familia y todas esas pequeñas aventuras que ya son parte de nosotros. No son solamente recuerdos, son momentos que quiero guardar para siempre.",
+    t: "Me encanta recordar nuestro días, en tus ensayos, en el parque, en la playa, cuando compartimos con mi familia y con tu familia y todas esas pequeñas aventuras que ya son parte de nosotros. No son solamente recuerdos, son momentos que quiero guardar para siempre.",
     m: 'drift',
     e: ['💙', '❤️‍🔥', '💞'],
     n: 12
