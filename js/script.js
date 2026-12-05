@@ -308,7 +308,7 @@ async function buildGallery() {
 }
 hooks.gallery = async () => { if (!built) { built = true; await buildGallery(); } ambient(['💙', '❤️', '🌹', '✨'], 2200); };
 $('#reread').onclick = () => go('cards');
-$('#toletter').onclick = () => go('ask');
+$('#toletter').onclick = () => go('wrapped');
 const lb = $('#lb');
 function setLB(k) { lbi = (k + photos.length) % photos.length; const p = photos[lbi]; $('#lbimg').src = p.src; $('#lbimg').alt = p.cap || `Recuerdo ${p.n}`; $('#lbcap').textContent = p.cap; }
 function openLB(k) { setLB(k); lb.hidden = false; }
@@ -323,6 +323,323 @@ document.addEventListener('keydown', e => {
 let tx0 = 0;
 lb.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 50) setLB(lbi + (d < 0 ? 1 : -1)); }, { passive: true });
+
+
+/* ==========================================
+   OUR LOVE WRAPPED ❤️
+========================================== */
+
+const wrappedStage = $('#wrappedStage');
+const wrappedProgress = $('#wrappedProgress');
+const wrappedPrev = $('#wrappedPrev');
+const wrappedNext = $('#wrappedNext');
+
+let wrappedBuilt = false;
+let wrappedIndex = 0;
+let wrappedSlides = [];
+
+function wrappedText(parent, tag, className, value) {
+  const el = document.createElement(tag);
+
+  if (className) el.className = className;
+
+  el.textContent = value;
+  parent.appendChild(el);
+
+  return el;
+}
+
+function makeWrappedSlide(data) {
+  const slide = document.createElement('article');
+
+  slide.className = 'wrapped-slide';
+  slide.style.setProperty('--wrap-bg', data.bg);
+
+  const inner = document.createElement('div');
+  inner.className = 'wrapped-content';
+
+  slide.appendChild(inner);
+
+  wrappedText(inner, 'p', 'wrapped-kicker', data.kicker);
+  wrappedText(inner, 'h2', 'wrapped-title', data.title);
+
+  if (data.subtitle) {
+    wrappedText(inner, 'p', 'wrapped-subtitle', data.subtitle);
+  }
+
+  if (data.copy) {
+    wrappedText(inner, 'p', 'wrapped-copy', data.copy);
+  }
+
+  if (data.stat) {
+    wrappedText(inner, 'p', 'wrapped-stat', data.stat);
+  }
+
+  if (data.note) {
+    wrappedText(inner, 'p', 'wrapped-note', data.note);
+  }
+
+  if (data.photos && data.photos.length) {
+    const grid = document.createElement('div');
+    grid.className = 'wrapped-photo-grid';
+
+    data.photos.forEach(photo => {
+      const figure = document.createElement('figure');
+      figure.className = 'wrapped-photo';
+
+      const img = document.createElement('img');
+
+      img.src = photo.src;
+      img.alt = photo.cap || `Recuerdo ${photo.n}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      const caption = document.createElement('figcaption');
+
+      caption.textContent = photo.cap || `Nuestro recuerdo ${photo.n}`;
+
+      figure.append(img, caption);
+      grid.appendChild(figure);
+    });
+
+    inner.appendChild(grid);
+  }
+
+  return slide;
+}
+
+function buildWrapped() {
+
+  if (wrappedBuilt) return;
+
+  const data = [
+
+    {
+      kicker: 'YOUR 2026 LOVE WRAPPED',
+      title: 'SARELLY + ABRAHAM',
+      subtitle: 'Una historia, dos personas y muchísimos recuerdos.',
+      copy: 'Desliza y vuelve a vivir cómo empezó todo. ❤️',
+      bg: 'linear-gradient(145deg,#ef4387,#7d286b 58%,#29214f)'
+    },
+
+    {
+      kicker: 'TRACK 01 · EL COMIENZO',
+      title: 'Todo comenzó en la Plaza de Armas...',
+      subtitle: '19 DE JULIO DE 2026',
+      copy: 'Nos conocimos en persona, hablamos un ratito y después fuimos a comer pizza. Tú la compraste, seguimos conversando y yo no sabía que estaba viviendo el mejor día de mi vida.',
+      note: 'Y desde ese día, mi historia favorita empezó a ser la nuestra.',
+      bg: 'linear-gradient(145deg,#292052,#51418b 58%,#e34d91)'
+    },
+
+    {
+      kicker: 'TRACK 02 · EL DÍA QUE CAMBIÓ TODO',
+      title: '16.10.2026',
+      subtitle: 'De alguien especial a mi polola.',
+      copy: 'El día en que te pregunté si querías estar conmigo. Desde entonces tengo una razón más para sonreír y alguien a quien seguir eligiendo.',
+      stat: 'TÚ + YO = NOSOTROS',
+      bg: 'linear-gradient(145deg,#f6a13c,#ec5d66 55%,#9e315f)'
+    },
+
+    {
+      kicker: 'TRACK 03 · NUESTROS NÚMEROS',
+      title: 'Pequeños números, sentimientos gigantes.',
+      stat: '2 MESES',
+      subtitle: 'De pololeo oficial y contando...',
+      copy: 'Desde aquel primer encuentro del 19 de julio hasta hoy, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
+      note: 'No necesito estadísticas para saber que eres mi persona favorita.',
+      bg: 'linear-gradient(145deg,#147e9d,#28558e 55%,#28204d)'
+    },
+
+    {
+      kicker: 'TRACK 04 · NUESTRA PERSONALIDAD',
+      title: 'Nuestro género más escuchado:',
+      stat: 'ROMANCE + ABRAZOS',
+      subtitle: 'Con una pizca de risas y muchas ganas de vernos.',
+      copy: 'Artistas principales: tú y yo. Actividad favorita: salir juntitos. Récord imbatible: querer cinco minutitos más antes de despedirnos.',
+      note: 'Compatibilidad para seguir eligiéndonos: 100%.',
+      bg: 'linear-gradient(145deg,#8f285e,#d64d82 55%,#f39a76)'
+    },
+
+    {
+      kicker: 'TRACK 05 · NUESTRA CANCIÓN',
+      title: 'Amor Mío',
+      subtitle: 'Diego Barrera Renquista',
+      stat: '“Llévame siempre de la mano, amor mío”',
+      copy: 'Hay una parte de esta canción que parece hecha para nosotros. Y yo quiero seguir caminando de tu mano, mi amor.',
+      note: 'Nuestra banda sonora apenas está comenzando. 🎶',
+      bg: 'linear-gradient(145deg,#243f72,#385da0 55%,#8b3c78)'
+    }
+
+  ];
+
+  // Usamos las mismas fotos que ya utiliza tu galería.
+  // No duplicamos imágenes ni cambiamos sus rutas.
+
+  for (let i = 0; i < photos.length; i += 2) {
+
+    const pair = photos.slice(i, i + 2);
+
+    data.push({
+
+      kicker: `TRACK ${String(data.length + 1).padStart(2, '0')} · RECUERDOS FAVORITOS`,
+
+      title: i === 0
+        ? 'Momentos que quiero guardar para siempre.'
+        : 'Y todavía nos quedan muchísimos más.',
+
+      subtitle: 'Un pedacito de nuestra historia.',
+
+      photos: pair,
+
+      bg: [
+        'linear-gradient(145deg,#e94d83,#8b3b78 60%,#30234f)',
+        'linear-gradient(145deg,#e9a13d,#d94e75 58%,#79345f)',
+        'linear-gradient(145deg,#1a829b,#315a91 58%,#31214f)',
+        'linear-gradient(145deg,#8b3268,#d65a86 58%,#36204f)',
+        'linear-gradient(145deg,#385a91,#9b477b 58%,#ed8b83)'
+      ][Math.floor(i / 2) % 5]
+
+    });
+  }
+
+  data.push({
+
+    kicker: 'YOUR LOVE WRAPPED · RESULTADO FINAL',
+
+    title: 'Mi mejor descubrimiento de 2026 fuiste tú.',
+
+    subtitle: 'SARELLY ❤️',
+
+    copy: 'Si pudiera volver al 19 de julio, volvería a encontrarte. Volvería a compartir esa pizza, esa conversación y ese primer día contigo.',
+
+    stat: 'TE VOLVERÍA A ELEGIR. SIEMPRE.',
+
+    note: 'Y esto recién comienza, mi amor. Gracias por estos dos meses tan bonitos.',
+
+    bg: 'linear-gradient(145deg,#ef4c83,#9b326e 52%,#28204e)'
+
+  });
+
+  wrappedSlides = data.map(makeWrappedSlide);
+
+  wrappedStage.replaceChildren(...wrappedSlides);
+
+  wrappedBuilt = true;
+}
+
+function showWrappedSlide(index) {
+
+  wrappedIndex = Math.max(
+    0,
+    Math.min(index, wrappedSlides.length - 1)
+  );
+
+  wrappedSlides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === wrappedIndex);
+  });
+
+  wrappedProgress.replaceChildren();
+
+  wrappedSlides.forEach((slide, i) => {
+
+    const segment = document.createElement('span');
+
+    segment.className =
+      'wrapped-progress-segment' +
+      (i < wrappedIndex
+        ? ' done'
+        : i === wrappedIndex
+          ? ' current'
+          : '');
+
+    wrappedProgress.appendChild(segment);
+
+  });
+
+  wrappedPrev.disabled = wrappedIndex === 0;
+
+  wrappedNext.textContent =
+    wrappedIndex === wrappedSlides.length - 1
+      ? 'Continuar ❤️'
+      : 'Siguiente ›';
+}
+
+hooks.wrapped = async () => {
+
+  if (!built) {
+    built = true;
+    await buildGallery();
+  }
+
+  buildWrapped();
+  showWrappedSlide(0);
+
+  ambient(['💗', '✨', '❤️', '💙'], 1300);
+
+};
+
+wrappedPrev.onclick = () => {
+  showWrappedSlide(wrappedIndex - 1);
+};
+
+wrappedNext.onclick = () => {
+
+  if (wrappedIndex < wrappedSlides.length - 1) {
+    showWrappedSlide(wrappedIndex + 1);
+  } else {
+    go('ask');
+  }
+
+};
+
+$('#wrappedClose').onclick = () => go('gallery');
+
+// Navegación con gestos en celulares.
+
+let wrappedTouchStart = 0;
+
+wrappedStage.addEventListener('touchstart', e => {
+
+  wrappedTouchStart = e.changedTouches[0].clientX;
+
+}, { passive: true });
+
+wrappedStage.addEventListener('touchend', e => {
+
+  const delta =
+    e.changedTouches[0].clientX - wrappedTouchStart;
+
+  if (Math.abs(delta) > 55) {
+    showWrappedSlide(
+      wrappedIndex + (delta < 0 ? 1 : -1)
+    );
+  }
+
+}, { passive: true });
+
+// Navegación con teclado.
+
+document.addEventListener('keydown', e => {
+
+  if (cur !== 'wrapped') return;
+
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+
+    if (wrappedIndex < wrappedSlides.length - 1) {
+      showWrappedSlide(wrappedIndex + 1);
+    } else {
+      go('ask');
+    }
+
+  }
+
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    showWrappedSlide(wrappedIndex - 1);
+  }
+
+});
+
+
 
 /* ====== CARTA FINAL ====== */
 let skip = false, wrote = false;
