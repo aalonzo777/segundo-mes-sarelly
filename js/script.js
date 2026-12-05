@@ -10,9 +10,9 @@ const fx = $('#fx');
 
 const CARDS = [
   {
-    t: "Me encanta que aparezcas en mis pensamientos sin avisar. Estoy haciendo cualquier cosa y de pronto recuerdo tu sonrisa, tu voz o esa manera tan tuya de mirarme… y ya está, me tienes sonriendo como tontito.",
+    t: "Me encanta que aparezcas en mis pensamientos. Estoy haciendo cualquier cosa y de repénte recuerdo tus cara, tu voz o esa manera tan tuya de mirarme, me tienes sonriendo como tontito enamorado.",
     m: 'drift',
-    e: ['💙', '✨', '🌹'],
+    e: ['💙', '💘', '🌹'],
     n: 7
   },
   {
@@ -22,9 +22,9 @@ const CARDS = [
     n: 9
   },
   {
-    t: "Hay algo que me pasa cuando te tengo cerquita: quiero abrazarte un ratito más, llenarte de besitos y quedarme ahí, sintiendo que no necesito estar en ningún otro lugar. Contigo me siento en casa.",
+    t: "Hay algo que me pasa cuando te tengo cerquita, quiero abrazarte un ratito más, llenarte la carita de besos y quedarme contigo para siempre, no quiero estar en ningún otro lugar. Contigo me siento como un niño feliz.",
     m: 'twinkle',
-    e: ['💋', '❤️', '✨'],
+    e: ['💋', '💙', '🫂'],
     n: 4
   },
   {
@@ -34,25 +34,25 @@ const CARDS = [
     n: 7
   },
   {
-    t: "No quiero solamente tus días bonitos. También quiero acompañarte cuando estés cansada, escucharte cuando algo te preocupe y hacerte reír cuando el día no salga como esperabas. Quiero estar para ti de verdad.",
+    t: "No quiero solamente tus días bonitos. También quiero acompañarte cuando estés cansada, escucharte cuando algo te preocupe y hacerte reír cuando el día no salga como esperabas. Quiero estar para ti de verdad, para toda la vida.",
     m: 'twinkle',
-    e: ['⭐', '❤️', '🌙'],
+    e: ['⭐', '❤️', '🥰'],
     n: 12
   },
   {
     t: "Ojalá pudieras verte con mis ojos aunque fuera por un segundo. Entenderías por qué me encantas tanto, por qué me quedo mirándote y por qué a veces no me salen las palabras cuando estás frente a mí.",
     m: 'twinkle',
-    e: ['✨', '🌹', '🤍'],
+    e: ['✨', '🙈', '🤍'],
     n: 9
   },
   {
-    t: "Me encanta recordar nuestro día en la playa, cuando compartimos con mi familia y todas esas pequeñas aventuras que ya son parte de nosotros. No son solamente recuerdos: son momentos que quiero guardar para siempre.",
+    t: "Me encanta recordar nuestro días, en tus ensayos, en el parque, en la playa, cuando compartimos con mi familia o con la tu familia y todas esas pequeñas aventuras que ya son parte de nosotros. No son solamente recuerdos, son momentos que quiero guardar para siempre.",
     m: 'drift',
-    e: ['💙', '🌸', '✨'],
+    e: ['💙', '❤️‍🔥', '💞'],
     n: 6
   },
   {
-    t: "Ahora hay canciones que tienen tu nombre aunque no lo digan. Suenan y pienso en ti, en nosotros, en tus abrazos y en lo bonito que sería tenerte al lado para cantarlas juntitos.",
+    t: "Ahora hay canciones que tienen tu nombre aunque no lo digan. Suenan y pienso en ti, en nosotros, en tus abrazos y en lo bonito que sería tenerte al lado para escucharlas juntitos.",
     m: 'rise',
     e: ['🎵', '🎶', '❤️'],
     n: 9
@@ -60,7 +60,7 @@ const CARDS = [
   {
     t: "Sé que a veces la distancia se va a meter en medio y que voy a extrañarte muchísimo. Pero ni un kilómetro cambia lo que siento. Voy a seguir eligiéndote incluso en los días en que lo único que quiera sea abrazarte.",
     m: 'drift',
-    e: ['🫧', '🌹'],
+    e: ['💝', '💌', '💙'],
     n: 5
   },
   {
@@ -83,22 +83,21 @@ const INTER = {
 const LETTER = [
   "Para mi Sarelly, mi hermosa, linda, preciosa, mi novia, mi polola, mi morenita, mi amor:",
   "Hoy cumplimos dos meses, miamorr. Y aunque quizás para otras personas sea poquito tiempo, para mí han sido dos meses llenitos de momentos que quiero guardar conmigo por muchísimo tiempo. No quería dejar pasar este día sin recordarte lo importante que eres para mí.",
-  "Me pongo a pensar en todo lo que hemos vivido y se me vienen tantos recuerdos: nuestro día en la playa, cuando compartimos con mi familia, nuestras salidas, las comidas juntos y hasta esos ratitos simples en los que no hacemos nada extraordinario, pero estoy contigo y eso ya hace que el día sea especial. Me hace demasiado feliz ver cómo mis papás te quieren; te has ganado un espacio muy bonito en mi familia y, sobre todo, en mi corazón.",
-  "Me encantas, Sarelly. Me encanta tu sonrisa, tu mirada, tu voz, tu forma de ser y esa manera que tienes de hacer que te extrañe incluso poquito después de despedirnos. Me encanta tenerte cerca, abrazarte, besarte y sentirte conmigo. A veces quisiera detener el tiempo cuando estamos juntitos, quedarme un poquito más en tus brazos y darte todos los besitos que me guardé mientras no estabas. No sé si te lo digo lo suficiente, pero me vuelves loco de amor.",
-  "Quiero que sepas que no estoy aquí solamente para los momentos fáciles. Quiero acompañarte, cuidarte, escucharte, celebrar tus logros y abrazarte fuerte cuando algo no salga bien. Quiero conocer cada versión de ti y seguir enamorándome de todas ellas. No espero que seamos perfectos; quiero que sigamos eligiéndonos, hablándonos con cariño y construyendo algo bonito entre los dos.",
-  "Sé que el próximo mes no vamos a poder estar juntitos físicamente como nos gustaría, y no te voy a mentir: me da mucha nostalgia pensarlo. Voy a extrañar tus besos, tus abrazos y esas pequeñas cosas que solamente pasan cuando estamos juntos. Pero quiero que tengas clarísimo algo: la distancia no va a hacer que te quiera menos. Voy a seguir pensando en ti, guardándote canciones, contándote mis días y esperando con unas ganas enormes el momento de volver a verte.",
-  "Gracias por dejarme entrar en tu vida, por quererme, por hacerme reír y por regalarme estos dos meses tan nuestros. Todavía nos quedan muchísimas cosas por vivir: más playitas, más fotitos, más citas, más aventuras, más besos y muchísimos recuerdos que todavía ni imaginamos. Yo quiero vivirlos contigo, mi amor.",
+  "Me pongo a pensar en todo lo que hemos vivido y se me vienen tantos recuerdos, nuestras salidas, las comidas juntos y hasta esos ratitos simples en los que no hacemos nada extraordinario, pero estoy contigo y eso ya hace que el día sea especial. Me hace demasiado feliz ver cómo mis papás te quieren, te has ganado un espacio muy bonito en mi familia y, sobre todo, en mi corazón",
+  "Me encantas, Sarelly. Me encanta tu sonrisa, tu mirada, tu voz, tu forma de ser y esa manera que tienes de hacer que te extrañe incluso poquito después de despedirnos. Me encanta tenerte cerca, abrazarte, besarte y sentirte conmigo. A veces quisiera detener el tiempo cuando estamos juntitos, quedarme un poquito más en tus brazos y darte todos los besitos que me guardé mientras no estabas. No sé si te lo digo lo suficiente, pero me vuelves loco de amor",
+  "Quiero que sepas que no estoy aquí solamente para los momentos fáciles. Quiero acompañarte, cuidarte, escucharte, celebrar tus logros y abrazarte fuerte cuando algo no salga bien. Quiero conocer cada versión de ti y seguir enamorándome de todas ellas. No espero que seamos perfectos, quiero que sigamos eligiéndonos, hablándonos con cariño y construyendo algo bonito entre los dos",
+  "Sé que el próximo mes no vamos a poder estar juntitos físicamente como nos gustaría, y no te voy a mentir, me da mucha nostalgia pensarlo. Voy a extrañar tus besos, tus abrazos y esas pequeñas cosas que solamente pasan cuando estamos juntos. Pero quiero que tengas clarísimo algo, la distancia no va a hacer que te quiera menos. Voy a seguir pensando en ti, guardándote canciones, contándote mis días y esperando con unas ganas enormes el momento de volver a verte",
+  "Gracias por dejarme entrar en tu vida, por quererme, por hacerme reír y por regalarme estos dos meses tan nuestros. Todavía nos quedan muchísimas cosas por vivir, más salidas, más fotitos, más citas, más aventuras, más besos y muchísimos recuerdos que todavía ni imaginamos. Yo quiero vivirlos contigo, mi amor, quiero que sepas que voy a seguir eligiéndote todos los días, incluso en los momentos difíciles. Te amo con todo mi corazón.",
   "Feliz segundo mes, mi polola hermosa. Te amo con todo mi ser, mi corazao de melón. Y si pudiera volver al principio, te volvería a elegir a ti, una y mil veces.",
-  "P.D.: Cuando me extrañes, vuelve a leer esto y acuérdate de que hay un pololo que está contando los días para abrazarte otra vez.",
   "Con MUCHISISISISISISISISISIMO amor,",
-  "Tu pololo, que está loquito por ti."
+  "Tu sopaipilla, que está loquito por ti."
 ];
 
 /* Descripciones opcionales de las fotos: CAPT = {1:'Nuestro día en la playa', 2:'...'} */
-const CAPT = {1:'Viendo al amor de mi vida arreglandose para ir a trabajar',2:'Durmiendo juntoss',3:'Las primeras flores que te regalé',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene limites',6:'Una de nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz que me hace verte aún feliz',10:'Playita con el amor de mi vida'};
+const CAPT = {1:'Viendo al amor de mi vida arreglandose para ir a trabajar',2:'Durmiendo juntoss',3:'Las primeras flores que te regalé',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene limites',6:'Una de nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz verte feliz y siendo tu misma',10:'Playita con el amor de mi vida'};
 
 /* ====== EFECTOS ====== */
-function burst(x, y, chars = ['💙', '✨', '🤍'], n = 14) {
+function burst(x, y, chars = ['💙', '❤️‍🔥', '💞'], n = 14) {
   if (RM) return;
   for (let i = 0; i < n; i++) {
     const s = document.createElement('span');
@@ -131,7 +130,7 @@ function ambient(chars, ms = 1000) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('input,iframe,#lb,#music')) return;
-  burst(e.clientX, e.clientY, ['✨', '💙'], 4);
+  burst(e.clientX, e.clientY, ['✨', '💙', '❤️‍🔥'], 4);
 });
 
 /* ====== PANTALLAS ====== */
@@ -159,7 +158,7 @@ $('#lockform').addEventListener('submit', async e => {
   if (pw.value.replace(/\D/g, '') === '1610') {
     pw.blur(); pad.classList.add('open'); msg.textContent = 'Se abrió… 💙';
     const r = pad.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '✨', '🤍', '⭐'], 32);
+    burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '❤️‍🔥', '💞', '⭐'], 32);
     $('#lock').classList.add('unlocking');
     await sleep(1700);
     go('welcome');
