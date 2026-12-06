@@ -6,6 +6,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const fx = $('#fx');
 
+/* ====== MEMORIA LOCAL ====== */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (_) {} }
+};
+
 /* ====== MÚSICA DE FONDO ====== */
 const bgm = $('#bgm');
 let bgmPrimed = false;
@@ -227,7 +234,7 @@ $('#lockform').addEventListener('submit', async e => {
   if (pad.classList.contains('open')) return;
   const fecha = pw.value.replace(/\D/g, '');
   if (fecha === '1907' || fecha === '1610') {
-    pw.blur(); pad.classList.add('open'); playMusic(); msg.textContent = 'Se abrió… 💙';
+    pw.blur(); pad.classList.add('open'); playMusic(); store.set('sm_unlocked', '1'); msg.textContent = 'Se abrió… 💙';
     const r = pad.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '❤️‍🔥', '💞', '⭐'], 32);
     $('#lock').classList.add('unlocking');
@@ -239,7 +246,9 @@ $('#lockform').addEventListener('submit', async e => {
   }
 });
 hooks.welcome = () => ambient(['💙', '✨', '☁️'], 1100);
-$('#start').onclick = () => go('cards');
+if (location.search.includes('reset')) store.del('sm_unlocked');
+if (store.get('sm_unlocked') === '1') go('welcome');
+$('#start').onclick = () => { if (bgm.paused) playMusic(); go('cards'); };
 
 /* ====== CARTAS ====== */
 const deck = $('#deck'), prev = $('#prev'), next = $('#next'), inter = $('#inter');
