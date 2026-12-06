@@ -813,3 +813,5 @@ body::before {
   box-shadow: 0 7px 20px rgba(0,0,0,.25);
 }
 .wrapped-play:active { transform: scale(.96); }
+.wrapped-photo { cursor: pointer; transition: transform .2s; }
+.wrapped-photo:active { transform: scale(.97); }

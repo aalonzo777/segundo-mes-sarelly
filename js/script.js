@@ -298,7 +298,7 @@ function hud() {
   $('#count').textContent = String(idx + 1).padStart(2, '0') + '/10';
   $('#bar').style.width = (idx + 1) * 10 + '%';
   prev.disabled = idx === 0;
-  next.textContent = idx === CARDS.length - 1 ? 'Ver recuerdos ›' : 'Siguiente ›';
+  next.textContent = idx === CARDS.length - 1 ? 'Ver nuestro Wrapped ›' : 'Siguiente ›';
 }
 async function show(n, dir) {
   busy = true;
@@ -330,7 +330,7 @@ async function step(d) {
   if (d > 0 && INTER[idx] && !seen.has(idx) && n < CARDS.length) {
     busy = true; seen.add(idx); await interlude(INTER[idx]); busy = false;
   }
-  if (n >= CARDS.length) { go('gallery'); return; }
+  if (n >= CARDS.length) { go('wrapped'); return; }
   show(n, d);
 }
 hooks.cards = () => { if (!deck.querySelector('.card')) show(0, 1); };
@@ -363,31 +363,15 @@ deck.addEventListener('pointerup', () => {
 });
 deck.addEventListener('pointercancel', () => { drag = false; release(); });
 
-/* ====== GALERÍA ====== */
-const ROT = [-4, 3, -2, 4, -3, 2, -5, 3, -1, 4];
-let photos = [], built = false, lbi = 0;
-async function buildGallery() {
+/* ====== FOTOS (las usa el Love Wrapped) ====== */
+let photos = [], photosReady = false, lbi = 0;
+async function loadPhotos() {
   const res = await Promise.all(Array.from({ length: 10 }, (_, i) => new Promise(r => {
     const im = new Image(); im.onload = () => r(im.src); im.onerror = () => r(null); im.src = `assets/fotos/foto${i + 1}.jpg`;
   })));
   photos = res.map((src, i) => src && { src, n: i + 1, cap: CAPT[i + 1] || '' }).filter(Boolean);
-  const box = $('#polas'); box.innerHTML = '';
-  if (!photos.length) {
-    $('#nophotos').hidden = false;
-    for (let k = 0; k < 4; k++) box.insertAdjacentHTML('beforeend', `<figure class="pola" style="--r:${ROT[k]}deg;--i:${k};cursor:default"><div class="ph">💙</div><figcaption></figcaption></figure>`);
-    return;
-  }
-  photos.forEach((p, k) => {
-    const f = document.createElement('figure');
-    f.className = 'pola'; f.style.setProperty('--r', ROT[k % 10] + 'deg'); f.style.setProperty('--i', k);
-    const im = document.createElement('img'); im.src = p.src; im.alt = p.cap || `Recuerdo ${p.n}`; im.decoding = 'async';
-    const cp = document.createElement('figcaption'); cp.textContent = p.cap;
-    f.append(im, cp); f.onclick = () => openLB(k); box.appendChild(f);
-  });
 }
-hooks.gallery = async () => { if (!built) { built = true; await buildGallery(); } ambient(['💙', '❤️', '🌹', '✨'], 2200); };
-$('#reread').onclick = () => go('cards');
-$('#toletter').onclick = () => go('wrapped');
+
 const lb = $('#lb');
 function setLB(k) { lbi = (k + photos.length) % photos.length; const p = photos[lbi]; $('#lbimg').src = p.src; $('#lbimg').alt = p.cap || `Recuerdo ${p.n}`; $('#lbcap').textContent = p.cap; }
 function openLB(k) { setLB(k); lb.hidden = false; }
@@ -474,6 +458,14 @@ function makeWrappedSlide(data) {
     data.photos.forEach(photo => {
       const figure = document.createElement('figure');
       figure.className = 'wrapped-photo';
+      figure.setAttribute('role', 'button');
+      figure.tabIndex = 0;
+      figure.setAttribute('aria-label', 'Ver foto en grande');
+      const abrir = () => openLB(photos.indexOf(photo));
+      figure.addEventListener('click', abrir);
+      figure.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+      });
 
       const img = document.createElement('img');
 
@@ -491,6 +483,7 @@ function makeWrappedSlide(data) {
     });
 
     inner.appendChild(grid);
+    wrappedText(inner, 'p', 'wrapped-note', 'Toca una foto para verla en grande 🔍');
   }
 
   return slide;
@@ -656,9 +649,9 @@ function showWrappedSlide(index) {
 
 hooks.wrapped = async () => {
   enterWrapped();
-  if (!built) {
-    built = true;
-    await buildGallery();
+  if (!photosReady) {
+    photosReady = true;
+    await loadPhotos();
   }
 
   buildWrapped();
@@ -682,7 +675,7 @@ wrappedNext.onclick = () => {
 
 };
 
-$('#wrappedClose').onclick = () => go('gallery');
+$('#wrappedClose').onclick = () => go('cards');
 
 // Navegación con gestos en celulares.
 
