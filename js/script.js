@@ -86,7 +86,7 @@ $('#playlist').addEventListener('click', () => { bgm.pause(); song.pause(); song
 
 const CARDS = [
   {
-    t: "Me encanta que aparezcas en mis pensamientos. Estoy haciendo cualquier cosa y de repénte recuerdo tus cara, tu voz o esa manera tan tuya de mirarme, me tienes sonriendo como tontito enamorado.",
+    t: "Me encanta que aparezcas en mis pensamientos. Estoy haciendo cualquier cosa y de repente recuerdo tu cara, tu voz o esa manera tan tuya de mirarme, me tienes sonriendo como tontito enamorado.",
     m: 'drift',
     e: ['💙', '💘', '🌹'],
     n: 7
@@ -170,7 +170,7 @@ const LETTER = [
 ];
 
 /* Descripciones opcionales de las fotos: CAPT = {1:'Nuestro día en la playa', 2:'...'} */
-const CAPT = {1:'Viendo al amor de mi vida arreglandose para ir a trabajar',2:'Durmiendo juntoss',3:'Las primeras flores que te regalé',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene limites',6:'Una de nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz verte feliz y siendo tu misma',10:'Playita con el amor de mi vida'};
+const CAPT = {1:'Viendo al amor de mi vida maquillandose para ir a trabajar',2:'Durmiendo juntoss',3:'Las primeras flores que te regalé',4:'La foto que mas me gusta',5:'Lo feliz que soy contigo no tiene limites',6:'Una de nuestras primeras fotos',7:'Comiendo sushi juntos',8:'Cuando haciamos videollamada',9:'Me hace muy feliz verte feliz y siendo tu misma',10:'Playita con el amor de mi vida'};
 
 /* ====== EFECTOS ====== */
 function burst(x, y, chars = ['💙', '❤️‍🔥', '💞'], n = 14) {
@@ -840,19 +840,4 @@ secretHeart.addEventListener('click', async () => {
   go('letter');
 });
 
-/* ====== MÚSICA ====== */
-const fab = $('#fab'), panel = $('#music');
-let loaded = false;
-fab.onclick = () => {
-  const open = panel.classList.toggle('on');
-  fab.setAttribute('aria-expanded', open);
-  if (open && !loaded) {
-    loaded = true;
-    const f = document.createElement('iframe');
-    f.src = 'https://open.spotify.com/embed/playlist/0xQvAduhoblNNWsOF5S1D5?utm_source=generator';
-    f.height = 152; f.title = 'Nuestra playlist de Spotify'; f.loading = 'lazy';
-    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    $('#embed').appendChild(f);
-  }
-};
 })();
