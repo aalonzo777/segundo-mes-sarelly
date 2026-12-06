@@ -67,13 +67,16 @@ function leaveWrapped() {
   song.pause(); song.currentTime = 0;
   song3.play().catch(() => {});   // al salir empieza la música 3
 }
-function toggleSong() {
-  if (song.paused) song.play().catch(() => {});
-  else song.pause();
+let songSrc = '';
+function toggleSong(src) {
+  if (songSrc === src && !song.paused) { song.pause(); return; }
+  if (songSrc !== src) { song.src = src; songSrc = src; }
+  song.play().catch(() => {});
 }
 function syncSongBtn() {
   document.querySelectorAll('.wrapped-play').forEach(b => {
-    b.textContent = song.paused ? '▶ Escuchar nuestra canción' : '❚❚ Pausar nuestra canción';
+    const on = !song.paused && songSrc === b.dataset.src;
+    b.textContent = on ? '❚❚ Pausar canción' : '▶ Escuchar canción';
   });
 }
 song.addEventListener('play', syncSongBtn);
@@ -446,8 +449,9 @@ function makeWrappedSlide(data) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'wrapped-play';
-    b.textContent = '▶ Escuchar nuestra canción';
-    b.addEventListener('click', toggleSong);
+    b.dataset.src = data.audio;
+    b.textContent = '▶ Escuchar canción';
+    b.addEventListener('click', () => toggleSong(data.audio));
     inner.appendChild(b);
   }
 
@@ -548,10 +552,29 @@ function buildWrapped() {
       subtitle: 'adolecents orquestra',
       stat: '“Te amaré y cuidaré y te protegeré. Y es que hasta mi vida te doy”',
       copy: 'Hay canciones que uno guarda por lo que le hacen sentir. Esta me recuerda a ti',
-      note: 'Nuestra banda sonora apenas está comenzando.',
-      audio: true,
+      audio: 'assets/audio/musica2.mp3',
       bg: 'linear-gradient(145deg,#243f72,#385da0 55%,#8b3c78)'
-    }
+    },
+
+    {
+      kicker: 'TRACK 06 · NUESTRA CANCIÓN',
+      title: 'Te amo',
+      subtitle: 'Los Mier',
+      stat: '"Dime que no te vas a ir, yo te necesito, te amo, no sé estar sin ti, te amo."',
+      copy: 'De las primeras canciones que me hicieron pensar en ti y en nosotros. Me recuerda a ti y a lo bonito que es quererte.',
+      audio: 'assets/audio/musica4.mp3',
+      bg: 'linear-gradient(145deg,#0f5e6b,#2a9d8f 55%,#e9c46a)'
+    },
+
+    {
+      kicker: 'TRACK 07 · NUESTRA CANCIÓN',
+      title: 'Amor',
+      subtitle: 'Emmanuel cortes',
+      stat: '"Yo te quiero enseñar todo, el amor que yo te tengo, tan sencilla que tú eres, para mí tú eres perfecta."',
+      copy: 'Cuando escuchaba esta cancción pensaba en tiktok, pensaba en ti',
+      audio: 'assets/audio/musica5.mp3',
+      bg: 'linear-gradient(145deg,#ef4387,#7d286b 58%,#29214f)'
+    },
 
   ];
 
@@ -575,11 +598,11 @@ function buildWrapped() {
       photos: pair,
 
       bg: [
-        'linear-gradient(145deg,#e94d83,#8b3b78 60%,#30234f)',
-        'linear-gradient(145deg,#e9a13d,#d94e75 58%,#79345f)',
-        'linear-gradient(145deg,#1a829b,#315a91 58%,#31214f)',
-        'linear-gradient(145deg,#8b3268,#d65a86 58%,#36204f)',
-        'linear-gradient(145deg,#385a91,#9b477b 58%,#ed8b83)'
+        'linear-gradient(145deg,#0b1030,#2b2a6b 55%,#7a6bb5)',
+        'linear-gradient(145deg,#d99a00,#8fa31e 52%,#2f6b2f)',
+        'radial-gradient(circle at 80% 14%,#f4f7fc 0,#a9bbdb 7%,transparent 24%),linear-gradient(160deg,#0a1226,#1c2f57 60%,#2b3f6e)',
+        'linear-gradient(145deg,#2f7d4f,#3f9a8a 52%,#2d6f9a)',
+        'linear-gradient(145deg,#e9a93a,#4fa9c8 52%,#1f6f9a)'
       ][Math.floor(i / 2) % 5]
 
     });
