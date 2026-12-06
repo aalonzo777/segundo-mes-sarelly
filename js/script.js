@@ -158,13 +158,13 @@ const INTER = {
 
 const LETTER = [
   "Para mi Sarelly, mi hermosa, linda, preciosa, mi novia, mi polola, mi morenita, mi amor:",
-  "Hoy cumplimos dos meses, miamorr. Y aunque quizás para otras personas sea poquito tiempo, para mí han sido dos meses llenitos de momentos que quiero guardar conmigo por muchísimo tiempo. No quería dejar pasar este día sin recordarte lo importante que eres para mí.",
-  "Me pongo a pensar en todo lo que hemos vivido y se me vienen tantos recuerdos, nuestras salidas, las comidas juntos y hasta esos ratitos simples en los que no hacemos nada extraordinario, pero estoy contigo y eso ya hace que el día sea especial. Me hace demasiado feliz ver cómo mis papás te quieren, te has ganado un espacio muy bonito en mi familia y, sobre todo, en mi corazón",
+  "Hoy cumplimos dos meses, miamorr. Y aunque quizás sea poquito tiempo, para mí han sido dos meses llenitos de momentos que quiero guardar conmigo por muchísimo tiempo. No quería dejar pasar este día sin recordarte lo importante que eres para mí.",
+  "Me pongo a pensar en todo lo que hemos vivido y se me vienen tantos recuerdos, nuestras salidas, las comidas juntos y hasta esos ratitos simples en los que no hacemos nada, pero estoy contigo y eso ya hace que el día sea especial. Me hace demasiado feliz ver cómo mis padres te quieren, te has ganado un espacio muy bonito en mi familia, y sobre todo, en mi corazón",
   "Me encantas, Sarelly. Me encanta tu sonrisa, tu mirada, tu voz, tu forma de ser y esa manera que tienes de hacer que te extrañe incluso poquito después de despedirnos. Me encanta tenerte cerca, abrazarte, besarte y sentirte conmigo. A veces quisiera detener el tiempo cuando estamos juntitos, quedarme un poquito más en tus brazos y darte todos los besitos que me guardé mientras no estabas. No sé si te lo digo lo suficiente, pero me vuelves loco de amor",
   "Quiero que sepas que no estoy aquí solamente para los momentos fáciles. Quiero acompañarte, cuidarte, escucharte, celebrar tus logros y abrazarte fuerte cuando algo no salga bien. Quiero conocer cada versión de ti y seguir enamorándome de todas ellas. No espero que seamos perfectos, quiero que sigamos eligiéndonos, hablándonos con cariño y construyendo algo bonito entre los dos",
   "Sé que el próximo mes no vamos a poder estar juntitos físicamente como nos gustaría, y no te voy a mentir, me da mucha nostalgia pensarlo. Voy a extrañar tus besos, tus abrazos y esas pequeñas cosas que solamente pasan cuando estamos juntos. Pero quiero que tengas clarísimo algo, la distancia no va a hacer que te quiera menos. Voy a seguir pensando en ti, guardándote canciones, contándote mis días y esperando con unas ganas enormes el momento de volver a verte",
-  "Gracias por dejarme entrar en tu vida, por quererme, por hacerme reír y por regalarme estos dos meses tan nuestros. Todavía nos quedan muchísimas cosas por vivir, más salidas, más fotitos, más citas, más aventuras, más besos y muchísimos recuerdos que todavía ni imaginamos. Yo quiero vivirlos contigo, mi amor, quiero que sepas que voy a seguir eligiéndote todos los días, incluso en los momentos difíciles. Te amo con todo mi corazón.",
-  "Feliz segundo mes, mi polola hermosa. Te amo con todo mi ser, mi corazao de melón. Y si pudiera volver al 19 de julio, te volvería a encontrar, porque entre tantas personas, te volveria a elegir a ti, una y mil veces.",
+  "Gracias por dejarme entrar en tu vida, por quererme, por hacerme reír y por regalarme estos dos meses tan nuestros. Todavía nos quedan muchísimas cosas por vivir, más salidas, más fotitos, más citas, más besos y muchísimos recuerdos que todavía ni imaginamos. Yo quiero vivirlos todos contigo, mi amor, quiero que sepas que voy a seguir eligiéndote todos los días, incluso en los momentos difíciles. Te amo con todo mi corazón.",
+  "Feliz segundo mes, mi polola hermosa. Te amo con todo mi ser, mi corazao de melón. Y si pudiera volver al 19 de julio, ese primer día que nos vimos, te volvería a conocer, porque entre tantas personas, te volveria a elegir a ti, una y mil veces.",
   "Con MUCHISISISISISISISISISIMO amor,",
   "Tu sopaipilla, que está loquito por ti."
 ];
@@ -535,14 +535,14 @@ function buildWrapped() {
       small: true,
       subtitle: 'De pololeo oficial y contando...',
       copy: 'Desde aquel primer encuentro hasta hoy 16 de noviembre, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
-      note: 'No necesito estadísticas para saber que eres mi persona favorita.',
+      note: 'No necesito números para saber que eres mi persona favorita.',
       bg: 'linear-gradient(145deg,#147e9d,#28558e 55%,#28204d)'
     },
 
     {
       kicker: 'TRACK 04 · NUESTRA PERSONALIDAD',
       title: 'Nuestro género más escuchado:',
-      stat: 'ROMANCE + ABRAZOS',
+      stat: 'BESOS + RISAS + AMOR',
       subtitle: 'Con una pizca de risas y muchas ganas de vernos.',
       copy: 'Artistas principales: tú y yo. \nActividad favorita: salir juntitos. \nRécord imbatible: querer cinco minutitos más antes de despedirnos.',
       note: 'Compatibilidad para seguir eligiéndonos: 100%.',
