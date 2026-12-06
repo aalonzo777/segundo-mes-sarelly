@@ -98,7 +98,7 @@ const CARDS = [
     n: 9
   },
   {
-    t: "Hay algo que me pasa cuando te tengo cerquita, quiero abrazarte un ratito más, llenarte la carita de besos y quedarme contigo para siempre, no quiero estar en ningún otro lugar. Contigo me siento como un niño feliz.",
+    t: "Hay algo que me pasa cuando te tengo cerquita, quiero abrazarte un ratito más, llenarte la carita de besos y quedarme contigo para siempre, no quiero estar en ningún otro lugar. Contigo me siento un muy niño feliz.",
     m: 'twinkle',
     e: [ '💞', '🫂','😘'],
     n: 9
@@ -524,7 +524,7 @@ function buildWrapped() {
     {
       kicker: 'TRACK 03 · NUESTROS NÚMEROS',
       title: 'Pequeños números, sentimientos gigantes.',
-      stat: '2 MESES\n150 DÍAS\n3600 HORAS\n216000 MINUTOS\n12960000 SEGUNDOS',
+      stat: '2 MESES\n150 DÍAS\n3600 HORAS',
       small: true,
       subtitle: 'De pololeo oficial y contando...',
       copy: 'Desde aquel primer encuentro hasta hoy 16 de noviembre, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
@@ -548,7 +548,7 @@ function buildWrapped() {
       subtitle: 'adolecents orquestra',
       stat: '“Te amaré y cuidaré y te protegeré. Y es que hasta mi vida te doy”',
       copy: 'Hay canciones que uno guarda por lo que le hacen sentir. Esta me recuerda a ti',
-      note: 'Nuestra banda sonora apenas está comenzando. 🎶',
+      note: 'Nuestra banda sonora apenas está comenzando.',
       audio: true,
       bg: 'linear-gradient(145deg,#243f72,#385da0 55%,#8b3c78)'
     }
