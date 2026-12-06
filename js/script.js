@@ -6,6 +6,75 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const fx = $('#fx');
 
+/* ====== MÚSICA DE FONDO ====== */
+const bgm = $('#bgm');
+let bgmPrimed = false;
+
+// iOS solo deja sonar el audio si lo "despertó" un toque. Con el primer toque
+// en la pantalla (por ejemplo al tocar el campo de la fecha) lo dejamos listo.
+addEventListener('pointerdown', () => {
+  if (bgmPrimed) return;
+  bgmPrimed = true;
+  bgm.muted = true;
+  bgm.play().then(() => { bgm.pause(); bgm.currentTime = 0; bgm.muted = false; })
+            .catch(() => { bgm.muted = false; });
+}, { once: true });
+
+let gain;
+function playMusic() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  gain = ctx.createGain();
+  gain.gain.value = 0;
+  ctx.createMediaElementSource(bgm).connect(gain).connect(ctx.destination);
+  ctx.resume();
+  bgm.muted = false;
+  bgm.play().catch(() => {});
+  gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 3); // sube a 0.1 en 3 s
+}
+
+// Pausa si cambia de app y sigue al volver
+let wasPlaying = [];
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    wasPlaying = [bgm, song, song3].filter(a => !a.paused);
+    wasPlaying.forEach(a => a.pause());
+  } else {
+    wasPlaying.forEach(a => a.play().catch(() => {}));
+    wasPlaying = [];
+  }
+});
+
+/* ====== MÚSICA DEL LOVE WRAPPED ====== */
+const song = $('#song');
+
+const song3 = $('#song3');
+song.volume = .1;    // 0 a 1 (funciona en computador y Android)
+song3.volume = .1;
+
+function enterWrapped() {
+  bgm.pause();       // la música 1 no vuelve a sonar
+  song3.pause();     // por si ella regresa al Wrapped desde la galería
+}
+function leaveWrapped() {
+  song.pause(); song.currentTime = 0;
+  song3.play().catch(() => {});   // al salir empieza la música 3
+}
+function toggleSong() {
+  if (song.paused) song.play().catch(() => {});
+  else song.pause();
+}
+function syncSongBtn() {
+  document.querySelectorAll('.wrapped-play').forEach(b => {
+    b.textContent = song.paused ? '▶ Escuchar nuestra canción' : '❚❚ Pausar nuestra canción';
+  });
+}
+song.addEventListener('play', syncSongBtn);
+song.addEventListener('pause', syncSongBtn);
+song.addEventListener('ended', syncSongBtn);
+$('#playlist').addEventListener('click', () => { bgm.pause(); song.pause(); song3.pause(); });
+
+
 /* ====== TEXTOS (no modificar) ====== */
 
 const CARDS = [
@@ -137,6 +206,7 @@ document.addEventListener('click', e => {
 let cur = 'lock';
 const hooks = {};
 function go(id) {
+  if (cur === 'wrapped' && id !== 'wrapped') leaveWrapped();
   $('#' + cur).classList.remove('active');
   cur = id;
   const el = $('#' + id);
@@ -157,7 +227,7 @@ $('#lockform').addEventListener('submit', async e => {
   if (pad.classList.contains('open')) return;
   const fecha = pw.value.replace(/\D/g, '');
   if (fecha === '1907' || fecha === '1610') {
-    pw.blur(); pad.classList.add('open'); msg.textContent = 'Se abrió… 💙';
+    pw.blur(); pad.classList.add('open'); playMusic(); msg.textContent = 'Se abrió… 💙';
     const r = pad.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, ['💙', '❤️‍🔥', '💞', '⭐'], 32);
     $('#lock').classList.add('unlocking');
@@ -372,11 +442,20 @@ function makeWrappedSlide(data) {
   }
 
   if (data.stat) {
-    wrappedText(inner, 'p', 'wrapped-stat', data.stat);
+    wrappedText(inner, 'p', 'wrapped-stat' + (data.small ? ' small' : ''), data.stat);
   }
 
   if (data.note) {
     wrappedText(inner, 'p', 'wrapped-note', data.note);
+  }
+
+  if (data.audio) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wrapped-play';
+    b.textContent = '▶ Escuchar nuestra canción';
+    b.addEventListener('click', toggleSong);
+    inner.appendChild(b);
   }
 
   if (data.photos && data.photos.length) {
@@ -443,7 +522,8 @@ function buildWrapped() {
     {
       kicker: 'TRACK 03 · NUESTROS NÚMEROS',
       title: 'Pequeños números, sentimientos gigantes.',
-      stat: '2 MESES - 150 DÍAS - 3600 HORAS - 216000 MINUTOS - 12960000 SEGUNDOS',
+      stat: '2 MESES\n150 DÍAS\n3600 HORAS\n216000 MINUTOS\n12960000 SEGUNDOS',
+      small: true,
       subtitle: 'De pololeo oficial y contando...',
       copy: 'Desde aquel primer encuentro hasta hoy 16 de noviembre, cada salida, beso y abrazo se convirtió en parte de nuestra historia.',
       note: 'No necesito estadísticas para saber que eres mi persona favorita.',
@@ -455,18 +535,19 @@ function buildWrapped() {
       title: 'Nuestro género más escuchado:',
       stat: 'ROMANCE + ABRAZOS',
       subtitle: 'Con una pizca de risas y muchas ganas de vernos.',
-      copy: 'Artistas principales: tú y yo. Actividad favorita: salir juntitos. Récord imbatible: querer cinco minutitos más antes de despedirnos.',
+      copy: 'Artistas principales: tú y yo. \nActividad favorita: salir juntitos. \nRécord imbatible: querer cinco minutitos más antes de despedirnos.',
       note: 'Compatibilidad para seguir eligiéndonos: 100%.',
       bg: 'linear-gradient(145deg,#8f285e,#d64d82 55%,#f39a76)'
     },
 
     {
       kicker: 'TRACK 05 · NUESTRA CANCIÓN',
-      title: 'Amor Mío',
-      subtitle: 'Diego Barrera Renquista',
-      stat: '“Llévame siempre de la mano, amor mío”',
-      copy: 'Hay una parte de esta canción que parece hecha para nosotros. Y yo quiero seguir caminando de tu mano, mi amor.',
+      title: 'Virgen',
+      subtitle: 'adolecents orquestra',
+      stat: '“Te amaré y cuidaré y te protegeré. Y es que hasta mi vida te doy”',
+      copy: 'Hay canciones que uno guarda por lo que le hacen sentir. Esta me recuerda a ti',
       note: 'Nuestra banda sonora apenas está comenzando. 🎶',
+      audio: true,
       bg: 'linear-gradient(145deg,#243f72,#385da0 55%,#8b3c78)'
     }
 
@@ -565,7 +646,7 @@ function showWrappedSlide(index) {
 }
 
 hooks.wrapped = async () => {
-
+  enterWrapped();
   if (!built) {
     built = true;
     await buildGallery();
@@ -662,6 +743,7 @@ hooks.letter = async () => {
     scr.scrollTop = scr.scrollHeight;
   }
   $('#skip').hidden = true;
+  $('#playlist').hidden = false;
   scr.scrollTop = scr.scrollHeight;
 };
 

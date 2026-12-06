@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+
 </head>
 <body>
 <div class="cloud" style="top:12%;animation-duration:70s"></div>
@@ -38,7 +39,7 @@
         <button class="btn" type="submit">Desbloquear</button>
       </form>
       <p id="lockmsg" class="msg" aria-live="polite"></p>
-      <p class="hint">Pista: El dia y mes donde comenzó nuestra historia. ❤️ </p>
+      <p class="hint">Pista: El día y mes donde comenzó nuestra historia. ❤️ </p>
     </div>
   </section>
 
@@ -125,6 +126,7 @@
 
       <div class="row">
         <button class="btn ghost" id="skip">Mostrar todo</button>
+        <a class="btn" id="playlist" href="https://open.spotify.com/playlist/0xQvAduhoblNNWsOF5S1D5" target="_blank" rel="noopener" hidden>La playlist que hice para ti</a>
       </div>
     </div>
   </section>
@@ -188,6 +190,9 @@
   <div class="row"><button class="round" id="lbprev" aria-label="Anterior">‹</button><button class="round" id="lbnext" aria-label="Siguiente">›</button></div>
 </div>
 
+<audio id="bgm" src="assets/audio/musica.mp3" loop preload="auto"></audio>
+<audio id="song" src="assets/audio/musica2.mp3" preload="none"></audio>
+<audio id="song3" src="assets/audio/musica3.mp3" loop preload="none"></audio>
 
 <script src="js/script.js"></script>
 </body>

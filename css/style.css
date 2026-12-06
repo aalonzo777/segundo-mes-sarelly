@@ -801,3 +801,15 @@ body::before {
   }
 
 }
+
+.wrapped-play {
+  margin-top: 22px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  color: #30203d;
+  background: #fff;
+  font: 800 1rem Arial, sans-serif;
+  box-shadow: 0 7px 20px rgba(0,0,0,.25);
+}
+.wrapped-play:active { transform: scale(.96); }
